@@ -65,11 +65,17 @@ if (isset($_GET['logout'])) {
     </video>
     <div class="user-profile-outer-container">
         <div class="profile-card user-profile-inner-card">
-            <img src="<?php echo $profile_image ? 'media/profile_images/' . htmlspecialchars($profile_image) : 'media/user_icon.png'; ?>" alt="User Icon" class="profile-avatar">
-            <h2 class="profile-title">Welcome!</h2>
-            <p class="profile-mobile">
-                <span>Mobile:</span> <span class="profile-mobile-value">+91 <?php echo htmlspecialchars($_SESSION['number']); ?></span>
-            </p>
+            <div class="profile-header-flex">
+                <div class="profile-header-left">
+                    <h2 class="profile-title">Welcome!</h2>
+                    <p class="profile-mobile">
+                        <span>Mobile:</span> <span class="profile-mobile-value">+91 <?php echo htmlspecialchars($_SESSION['number']); ?></span>
+                    </p>
+                </div>
+                <div class="profile-header-right">
+                    <img src="<?php echo $profile_image ? 'media/profile_images/' . htmlspecialchars($profile_image) : 'media/user_icon.png'; ?>" alt="User Icon" class="profile-avatar-modern">
+                </div>
+            </div>
             <hr class="profile-divider">
             <div class="profile-details-table-wrapper">
                 <table class="profile-details-table-horizontal">
@@ -132,14 +138,15 @@ if (isset($_GET['logout'])) {
         body {
             background: linear-gradient(120deg, #f8fafc 0%, #e0e7ef 100%);
             min-height: 100vh;
+            margin: 0;
         }
 
         .user-profile-outer-container {
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            min-height: 90vh;
-            padding: 40px 0;
+            min-height: 80vh; /* Reduced from 90vh */
+            padding: 24px 0 8px 0; /* Reduced bottom padding */
         }
 
         .user-profile-inner-card {
@@ -148,9 +155,38 @@ if (isset($_GET['logout'])) {
             background: #fff;
             border-radius: 18px;
             box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-            padding: 36px 32px 32px 32px;
+            padding: 36px 32px 16px 32px; /* Reduced bottom padding */
             text-align: center;
             position: relative;
+        }
+
+        .profile-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .profile-header-left {
+            flex: 1;
+            text-align: left;
+        }
+
+        .profile-header-right {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .profile-avatar-modern {
+            width: 200px;
+            height: 150px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25), 0 2px 12px rgba(0, 0, 0, 0.13); /* Enhanced shadow */
+            border: 0.5px solidrgb(50, 50, 50);
+            background: #f8fafc;
         }
 
         .profile-details-table-horizontal {
@@ -244,16 +280,6 @@ if (isset($_GET['logout'])) {
             background: linear-gradient(90deg, #218838 0%, #28a745 100%);
         }
 
-        .profile-avatar {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 18px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.13);
-            border: 3px solid #007BFF;
-        }
-
         .profile-title {
             color: #007BFF;
             margin-bottom: 8px;
@@ -309,7 +335,7 @@ if (isset($_GET['logout'])) {
 
         @media (max-width: 900px) {
             .user-profile-inner-card {
-                padding: 18px 5px 18px 5px;
+                padding: 18px 5px 8px 5px; /* Reduced bottom padding */
             }
 
             .profile-details-table-horizontal th,
@@ -321,11 +347,10 @@ if (isset($_GET['logout'])) {
 
         @media (max-width: 600px) {
             .user-profile-outer-container {
-                padding: 0 5px;
+                padding: 0 5px 2px 5px; /* Reduced bottom padding */
             }
-
             .user-profile-inner-card {
-                padding: 10px 2px 10px 2px;
+                padding: 10px 2px 4px 2px; /* Reduced bottom padding */
             }
 
             .profile-details-table-horizontal th,
