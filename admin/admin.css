@@ -1,0 +1,111 @@
+body {
+    background-color: black;
+    color: #212529;
+    animation: fadeInBody 1s ease-in-out;
+}
+
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+.container {
+    z-index: 1;
+    animation: fadeInUp 1.5s ease-in-out;
+}
+
+.card, .highlighted-card {
+    background-color: rgb(255, 255, 255);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgb(255, 255, 255);
+    transition: box-shadow 0.1s ease, transform 0.1s ease;
+    animation: fadeInUp 0.7s ease-in-out;
+    max-width: 600px;
+    max-height: 670px;
+}
+
+.card:hover, .highlighted-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transform: scale(1.02);
+}
+
+.card h2, .card h5, h2, h5 {
+    font-size: 1.8rem;
+    animation: fadeIn 0.7s ease-in-out;
+    color: black;
+}
+
+.card h5, h5.admin-login-title {
+    font-size: 1.2rem;
+    color: red !important;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: black;
+    animation: fadeInRight 0.7s ease-in-out;
+}
+
+.form-control {
+    border-radius: 5px;
+}
+
+.btn-primary {
+    background-color: #333;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: royalblue;
+    transform: scale(1.05);
+    color: #fff;
+}
+
+.back-home, .forgot-password, .signup-link {
+    color: #007bff;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.back-home:hover, .forgot-password:hover, .signup-link:hover {
+    text-decoration: underline;
+    transform: scale(1.05);
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.form-group {
+    flex: 0 0 48%;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+    0% { opacity: 0; transform: translateX(30px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInBody {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Clear your browser cache (Ctrl+F5) if you do not see changes */
